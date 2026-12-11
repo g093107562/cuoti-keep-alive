@@ -1,1 +1,7 @@
-# cuoti-keep-alive
+# 小學生錯題神隊友｜白天保活
+
+這個儲存庫用 GitHub Actions 定時向 https://cuoti-review-bot.onrender.com/ 發送請求，避免這台 Render 服務在白天閒置休眠。
+
+台灣時間每天 08:00 到 23:00，每 10 分鐘一次，23:00 為最後一次；其他時間不安排請求。
+
+最後活動更新：2026-12-11
