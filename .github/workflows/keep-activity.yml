@@ -1,0 +1,21 @@
+name: Keep activity
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+permissions:
+  contents: write
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update README date
+        run: |
+          today=$(TZ=Asia/Taipei date +%F)
+          sed -i "s/^最後活動更新：.*/最後活動更新：$today/" README.md
+          if git diff --quiet -- README.md; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m "更新最後活動日期：$today"
+          git push
