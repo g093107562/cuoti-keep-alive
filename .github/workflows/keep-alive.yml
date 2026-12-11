@@ -1,0 +1,17 @@
+name: Keep alive
+on:
+  schedule:
+    - cron: '*/10 0-14 * * *'
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render
+        run: |
+          status=0
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 120 https://cuoti-review-bot.onrender.com/) || status=$?
+          echo "$(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M:%S %Z') HTTP $code"
+          exit "$status"
